@@ -6,10 +6,7 @@ import com.github.michaeldsa.aside.AsidePath.AsidePath;
 import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
 import com.github.michaeldsa.aside.AsidePathElement.*;
-import com.github.michaeldsa.aside.Command.Command;
-import com.github.michaeldsa.aside.Command.Commands;
 import com.github.michaeldsa.aside.Command.TestUI4Invoker;
-import com.github.michaeldsa.aside.Command.Undoable;
 import com.github.michaeldsa.aside.FileTraversal.DeleteBibliographyCategory;
 import com.github.michaeldsa.aside.FileTraversal.DeleteDiscardedCategory;
 import com.github.michaeldsa.aside.Initialization.CurrentCategory;
@@ -57,6 +54,9 @@ public class Test {
     }
     public static void echo(AsidePathElement ape) {
         System.out.println(ape);
+    }
+    public static void echo(int i){
+        System.out.println(i);
     }
 
     public static void numberOfPathElements(){
@@ -1230,6 +1230,23 @@ public class Test {
 
         TestUI4Invoker ui = new TestUI4Invoker();
         ui.start();
+    }
+    public static void tests_261126() {
+//        MetaPathJanitor mpj = new MetaPathJanitor(new MetaPath(".command1")); // traversal worked as expected
+//        ViewPathJanitor vpj = new ViewPathJanitor(new ViewPath("command1")); // traversal worked as expected
+//        try {
+////            vpj.traverse();
+//            mpj.traverse();
+//        } catch (Exception e) {
+//            System.err.println("mpj caught exception " + e.getMessage());
+//        }
+
+//        String tfn = "someFile.txt"; // testFileName
+//        int dot = tfn.lastIndexOf('.');
+//        echo(dot);
+//        echo("substring(dot): " + tfn.substring(dot));
+//        echo("substring(0, dot): " + tfn.substring(0, dot));
+//        echo("contains('.'): " + tfn.contains(";"));
     }
 
 

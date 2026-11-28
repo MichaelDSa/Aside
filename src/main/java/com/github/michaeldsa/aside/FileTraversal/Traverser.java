@@ -15,10 +15,10 @@ public abstract class Traverser {
     protected int depth;
 
     // abstract method chaining setters:
-    abstract Traverser setStartingPoint(MetaPath startingPoint);
-    abstract Traverser setStartingPoint(ViewPath startingPoint);
-    abstract Traverser setFileVisitOptions(Set<FileVisitOption> options);
-    abstract Traverser setDepth(int depth);
+    protected abstract Traverser setStartingPoint(MetaPath startingPoint);
+    protected abstract Traverser setStartingPoint(ViewPath startingPoint);
+    protected abstract Traverser setFileVisitOptions(Set<FileVisitOption> options);
+    protected abstract Traverser setDepth(int depth);
 
     public FileVisitResult _preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
         return FileVisitResult.CONTINUE;

@@ -83,7 +83,7 @@ public enum Delete implements CrudOps<AsidePathElement, AsidePathElement> {
         try {
             Traversers.deleteBibligoraphyCategory(startingPoint).traverse_and_purgeViewPathOrphans();
         } catch (IOException e ) {
-            System.err.println("Delete.BIBLIOGRAPHY_CATEGORY: IOException \n" + e.getMessage());
+             System.err.println("Delete.BIBLIOGRAPHY_CATEGORY: IOException \n" + e.getMessage());
         }
 
         return new BibliographyCategory((BibliographyCategory) ape);

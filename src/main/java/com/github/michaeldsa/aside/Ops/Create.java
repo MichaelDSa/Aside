@@ -140,6 +140,7 @@ public enum Create implements CrudOps<AsidePathElement, AsidePathElement> {
     public AsidePathElement execute(AsidePathElement ape) {
         return fops.execute(ape);
     }
+
     private static boolean bibliographyCategoryExists() {
         boolean mpisdir = Files.isDirectory(bibliographyCategory.getMetaPath().getPath());
         boolean vpisdir = Files.isDirectory(bibliographyCategory.getViewPath().getPath());
