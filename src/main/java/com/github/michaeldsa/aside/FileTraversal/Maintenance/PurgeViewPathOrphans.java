@@ -1,7 +1,8 @@
-package com.github.michaeldsa.aside.FileTraversal;
+package com.github.michaeldsa.aside.FileTraversal.Maintenance;
 
 import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
+import com.github.michaeldsa.aside.FileTraversal.Traverser;
 import com.github.michaeldsa.aside.Initialization.RootPaths;
 
 import java.io.IOException;

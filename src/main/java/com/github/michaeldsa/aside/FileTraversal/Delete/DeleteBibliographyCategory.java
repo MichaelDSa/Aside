@@ -1,8 +1,10 @@
-package com.github.michaeldsa.aside.FileTraversal;
+package com.github.michaeldsa.aside.FileTraversal.Delete;
 
 import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
 import com.github.michaeldsa.aside.AsidePathElement.RestrictedLists;
+import com.github.michaeldsa.aside.FileTraversal.Maintenance.PurgeViewPathOrphans;
+import com.github.michaeldsa.aside.FileTraversal.Traverser;
 
 import java.io.IOException;
 import java.nio.file.FileVisitOption;
@@ -14,7 +16,7 @@ import java.util.Collections;
 import java.util.Set;
 
 /* Recursively delete any element in BIBLIOGRAPHY, without deleting it's parent */
-public class DeleteBibliographyCategory extends Traverser{
+public class DeleteBibliographyCategory extends Traverser {
     private final Path bibliographyCategoryParent = new MetaPath(RestrictedLists.getMetaPathBibliographyDirectoryName()).getPath();
 
     public DeleteBibliographyCategory() {

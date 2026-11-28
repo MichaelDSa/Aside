@@ -2,6 +2,11 @@ package com.github.michaeldsa.aside.FileTraversal;
 
 import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
+import com.github.michaeldsa.aside.FileTraversal.Delete.DeleteBibliographyCategory;
+import com.github.michaeldsa.aside.FileTraversal.Delete.DeleteCategory;
+import com.github.michaeldsa.aside.FileTraversal.Delete.DeleteDiscardedCategory;
+import com.github.michaeldsa.aside.FileTraversal.Maintenance.PurgeViewPathOrphans;
+import com.github.michaeldsa.aside.FileTraversal.Maintenance.ResolveViewPath;
 
 public class Traversers {
     public static ResolveViewPath resolveViewPath() {

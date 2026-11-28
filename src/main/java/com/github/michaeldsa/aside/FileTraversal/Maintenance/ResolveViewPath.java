@@ -1,8 +1,9 @@
-package com.github.michaeldsa.aside.FileTraversal;
+package com.github.michaeldsa.aside.FileTraversal.Maintenance;
 
 import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
 import com.github.michaeldsa.aside.AsidePathElement.*;
+import com.github.michaeldsa.aside.FileTraversal.Traverser;
 import com.github.michaeldsa.aside.PropertiesUtil.PropUtils;
 import com.github.michaeldsa.aside.Initialization.RootPaths;
 import com.github.michaeldsa.aside.Validation.ValidateAsidePath;
@@ -21,7 +22,7 @@ This class traverses the MetaPath, and recursively copies
 all qualifying directories and .txt files to the ViewPath
 counterpart.
  */
-public class ResolveViewPath extends Traverser{
+public class ResolveViewPath extends Traverser {
 
     public ResolveViewPath() {
         this.startingPoint = new MetaPath().getPath(); // root metapath
