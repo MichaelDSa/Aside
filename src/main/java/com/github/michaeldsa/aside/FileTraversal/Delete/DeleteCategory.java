@@ -19,33 +19,33 @@ import java.util.Set;
 /* Recursively delete any Category including any of its children, while avoiding deletion of permanent categories. */
 public class DeleteCategory extends Traverser {
     public DeleteCategory() {
-        this.startingPoint = RootPaths.INSTANCE.getMetapath();
+        this.source = RootPaths.INSTANCE.getMetapath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
 
     public DeleteCategory(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
     }
     public DeleteCategory(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+        this.source = new MetaPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
     }
 
     @Override
-    public DeleteCategory setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    public DeleteCategory setSource(MetaPath source) {
+        this.source = source.getPath();
         return this;
     }
 
     @Override
-    public DeleteCategory setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+    public DeleteCategory setSource(ViewPath source) {
+        this.source = new MetaPath(source).getPath();
         return this;
     }
 
@@ -87,7 +87,7 @@ public class DeleteCategory extends Traverser {
 
     public void traverse_and_purgeViewPathOrphans() throws IOException{
         this.traverse();
-        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.startingPoint)));
+        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.source)));
         pvo.traverse();
     }
 

@@ -17,19 +17,19 @@ public class DeleteDiscardedCategory extends Traverser {
     private final Path discardedCategoryParent = new MetaPath(RestrictedLists.getMetaPathDiscardedDirectoryName()).getPath();
 
     public DeleteDiscardedCategory() {
-        this.startingPoint = discardedCategoryParent;
+        this.source = discardedCategoryParent;
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
 
     public DeleteDiscardedCategory(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
     }
     public DeleteDiscardedCategory(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+        this.source = new MetaPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
@@ -37,14 +37,14 @@ public class DeleteDiscardedCategory extends Traverser {
 
 
     @Override
-    public DeleteDiscardedCategory setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    public DeleteDiscardedCategory setSource(MetaPath source) {
+        this.source = source.getPath();
         return this;
     }
 
     @Override
-    public DeleteDiscardedCategory setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+    public DeleteDiscardedCategory setSource(ViewPath source) {
+        this.source = new MetaPath(source).getPath();
         return this;
     }
 
@@ -78,7 +78,7 @@ public class DeleteDiscardedCategory extends Traverser {
 
     public void traverse_and_purgeViewPathOrphans() throws IOException{
         this.traverse();
-        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.startingPoint)));
+        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.source)));
         pvo.traverse();
     }
 }

@@ -25,28 +25,28 @@ counterpart.
 public class ResolveViewPath extends Traverser {
 
     public ResolveViewPath() {
-        this.startingPoint = new MetaPath().getPath(); // root metapath
+        this.source = new MetaPath().getPath(); // root metapath
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public ResolveViewPath(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath(); // root metapath
+        this.source = startingPoint.getPath(); // root metapath
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public ResolveViewPath(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+        this.source = new MetaPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     @Override
-    public ResolveViewPath setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    public ResolveViewPath setSource(MetaPath source) {
+        this.source = source.getPath();
         return this;
     }
     @Override
-    public ResolveViewPath setStartingPoint(ViewPath viewPath) {
-        this.startingPoint = new MetaPath(viewPath).getPath();
+    public ResolveViewPath setSource(ViewPath source) {
+        this.source = new MetaPath(source).getPath();
         return this;
     }
     @Override

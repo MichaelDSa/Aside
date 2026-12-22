@@ -134,10 +134,18 @@ abstract class PropertiesUtil {
     // write ViewPath file
     protected void writeViewPath(Path m_path, String formattedString) {
         Path v_path = new ViewPath(new MetaPath(m_path)).getPath();
+        if (Files.notExists(v_path.getParent())) {
+            try {
+                Files.createDirectories(v_path.getParent());
+            } catch (IOException e) {
+                System.err.println("PropertiesUtil.writeViewPath(): IOException. Couldn't create directories.  path: " + m_path);
+            }
+        }
         try (BufferedWriter out = Files.newBufferedWriter(v_path, StandardCharsets.UTF_8)) {
             out.write(formattedString);
         } catch (IOException e) {
-            System.err.println("PropertiesUtil.writeViewPath(): caught IOException. path: " + v_path);
+            System.err.println("\nPropertiesUtil.writeViewPath(): caught IOException. Couldn't write file.  path: " + v_path);
+            for (String s : Arrays.toString(e.getStackTrace()).split(" ")) System.err.println(s);
         }
     }
 

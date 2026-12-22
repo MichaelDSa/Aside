@@ -7,14 +7,14 @@ import com.github.michaeldsa.aside.AsidePath.MetaPath;
 import com.github.michaeldsa.aside.AsidePath.ViewPath;
 import com.github.michaeldsa.aside.AsidePathElement.*;
 import com.github.michaeldsa.aside.Command.TestUI4Invoker;
+import com.github.michaeldsa.aside.FileTraversal.Move.MoveBibliographyCategory;
+import com.github.michaeldsa.aside.FileTraversal.Move.MoveCategory;
 import com.github.michaeldsa.aside.FileTraversal.Delete.DeleteBibliographyCategory;
 import com.github.michaeldsa.aside.FileTraversal.Delete.DeleteDiscardedCategory;
 import com.github.michaeldsa.aside.Initialization.CurrentCategory;
 import com.github.michaeldsa.aside.FileTraversal.Traversers;
 import com.github.michaeldsa.aside.Initialization.RootPaths;
-import com.github.michaeldsa.aside.Ops.Create;
-import com.github.michaeldsa.aside.Ops.Retrieve;
-import com.github.michaeldsa.aside.Ops.Update;
+import com.github.michaeldsa.aside.Ops.*;
 import com.github.michaeldsa.aside.PathKeeper;
 import com.github.michaeldsa.aside.Pretty;
 import com.github.michaeldsa.aside.PropertiesUtil.PropUtils;
@@ -30,6 +30,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
+import java.util.function.BiPredicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -178,7 +179,7 @@ public class Test {
         MetaPath mr = new MetaPath(); // metapath root
         try {
             Traversers.resolveViewPath()
-                    .setStartingPoint(mr) // not necessary as default is metaPath root.
+                    .setSource(mr) // not necessary as default is metaPath root.
 //                    .setWidth(80) // removed from ResolveViewPath. Width can be set with Settings.getLineWidth().setFile(n) or .setStdout(n)
                     .traverse();
         } catch (IOException e) {
@@ -1024,7 +1025,7 @@ public class Test {
         Bibliography b2 = new Bibliography("SCTV", "Earl_Camenbert", "b261110_1733_48.txt")
                 .setTitle("Live from Edmonton! It's Thursday Night")
                 .setComment("Earl spoofs Steve Martin's weird King Tut video, and the crowd laughs at and overreacts for every small thing.");
-        dbc.setStartingPoint(b2.getMetaPath());
+        dbc.setSource(b2.getMetaPath());
 //        Create.BIBLIOGRAPHY.execute(b2);
         /* test:
                 1) traverse(),
@@ -1043,7 +1044,7 @@ public class Test {
 //        dbc.setStartingPoint(new BibliographyCategory("SCTV").getMetaPath());
 //        dbc.traverse_and_purgeViewPathOrphans(); // success
 //        ddc.setStartingPoint(new MetaPath(RestrictedLists.getMetaPathDiscardedDirectoryName(), ".db260531_1621_22.txt"));
-        ddc.setStartingPoint(new MetaPath(".command1", ".250818_0353_00.txt" ));
+        ddc.setSource(new MetaPath(".command1", ".250818_0353_00.txt" ));
 //        ddc.traverse_and_purgeViewPathOrphans(); // success
         ddc.traverse(); // startingPoint should be null, and cause termination.
 
@@ -1247,7 +1248,216 @@ public class Test {
 //        echo("substring(dot): " + tfn.substring(dot));
 //        echo("substring(0, dot): " + tfn.substring(0, dot));
 //        echo("contains('.'): " + tfn.contains(";"));
+//        echo(new MetaPath(".DEFAULT").getPath());
+//        echo(new MetaPath(".subdir").getPath());
+//        echo(new MetaPath(".DEFAULT").getPath().resolve(new MetaPath(".subdir").getPath()));
+//        echo(new MetaPath(".DEFAULT").getPath().resolve(new MetaPath(".subdir").getPath().getFileName()));
+//        echo(new MetaPath(".DEFAULT").getPath().resolve(new MetaPath(".DEFAULT", ".subdir").getPath()));
+//        echo("apr path is absolute:  " + (new MetaPath().getPath().isAbsolute()));
+//        echo("apr name count of " + new MetaPath().getPath() + ":  " + new MetaPath().getPath().getNameCount());
+//        echo("5th name:  " + new MetaPath().getPath().getName(4));
+//        Path p7 = new MetaPath(".path5", ".path6", ".path7").getPath();
+//        echo("subpath after 5th name (inclusive):  " + p7.subpath(4, p7.getNameCount()));
+//        echo(p7);
+//        Path pd = new MetaPath(".DEFAULT").getPath();
+//        echo(pd);
+//        echo(pd.resolve(p7));
+//        echo(pd.resolveSibling(p7));
+//
+//        echo("relativize:  " + pd.resolve(new MetaPath().getPath().relativize(p7)));
+//        echo(pd.resolve(p7.subpath(4, p7.getNameCount())));
+
+        // test relativize
+//        Path source = new MetaPath(".Stallone").getPath();
+//        Path target = new MetaPath(".Action_Movies", ".Boxing_Movies").getPath();
+//
+//        echo("source:  " + source);
+//        echo("target:  " + target);
+//
+//        Path sourceSub = source.resolve(Paths.get(".Adrienne"));
+//
+//        echo("sourceSub:  " + sourceSub);
+//        echo("source.relativize(sourceSub): " + source.relativize(sourceSub));
+//        echo("target.resolve(source.relativize(sourceSub)): " + target.resolve(source.relativize(sourceSub)));
+//        int joinIndex = source.getNameCount() - 1;
+//        echo("target.resolve(sourceSub.subpath(joinIndex, sourceSub.getNameCount():  " + target.resolve(sourceSub.subpath(joinIndex, sourceSub.getNameCount())));
+//        echo("target.resolve(source.relativize(sourceSub.getParent())): " + target.resolve(source.relativize(sourceSub.getParent())));
+//        echo("source.relativize(sourceSub.getParent()):  " + source.relativize(sourceSub.getParent()));
+//        echo("target.resolve(source.getFileName()).resolve(source.relativize(sourceSub)):  " + target.resolve(source.getFileName()).resolve(source.relativize(sourceSub)));
+//        Path targetUpdate = target.resolve(source.getFileName());
+//        echo("targetUpdate.resolve(source.relativize(sourceSub)):  " + targetUpdate.resolve(source.relativize(sourceSub)));
+//        echo("source.getParent().relativize(sourceSub):  " + source.getParent().relativize(sourceSub));
+//        echo("target.resolve(source.getParent().relatvivize(sourceSub):  " + target.resolve(source.getParent().relativize(sourceSub)));
+        // HashMap<string, boolean> test
     }
+
+    public static void tests_261208() {
+
+        // args:
+        Path mpr = RootPaths.INSTANCE.getMetapath();
+        Path def = new MetaPath(RestrictedLists.getMetaPathDefaultDirectoryName()).getPath();
+        Path bib = new MetaPath(RestrictedLists.getMetaPathBibliographyDirectoryName()).getPath();
+        Path dis = new MetaPath(RestrictedLists.getMetaPathDiscardedDirectoryName()).getPath();
+        Path cat = new Category(".command1").getMetaPath().getPath();
+        Path fil = new MetaPath(".command1", ".250818_1157_07.txt").getPath();
+
+        HashMap<BiPredicate<Path, Path>, String> permission = new HashMap<>();
+
+        BiPredicate<Path, Path> isNotRoot
+                = (s, t) -> !(s.equals(RootPaths.INSTANCE.getMetapath()) || t.equals(RootPaths.INSTANCE.getMetapath()));
+        BiPredicate<Path, Path> pathsAreNotEqual
+                = (s, t) -> !s.equals(t);
+        BiPredicate<Path, Path> noCategoriesInDefault
+                = (s, t) -> !(Files.isDirectory(s) && (t.equals(new MetaPath(RestrictedLists.getMetaPathDefaultDirectoryName()).getPath())) || t.startsWith(new MetaPath(RestrictedLists.getMetaPathDefaultDirectoryName()).getPath()));
+        BiPredicate<Path, Path> noFilesInMPR
+                = (s, t) -> !(Files.isRegularFile(s) && t.equals(new MetaPath(RestrictedLists.getMetaPathDefaultDirectoryName()).getPath()));
+
+        String isNotRootMessage = "Failure: source/target must not equal " + RootPaths.INSTANCE.getMetapath() + ".  \n\tsource: %s\n\ttarget: %s\n";
+        String general = "failure message: \n\t%s, \n\t%s\n";
+
+        permission.put(isNotRoot, isNotRootMessage);
+        permission.put(pathsAreNotEqual, general);
+        permission.put(noCategoriesInDefault, general);
+        permission.put(noFilesInMPR, general);
+
+        for (BiPredicate<Path, Path> p : permission.keySet()) {
+            if (!p.test(mpr, def)) {
+                System.out.printf(permission.get(p), mpr.toString(), def.toString());
+                break;
+            }
+        }
+
+        System.out.println("\nMoveCategoryPermission map:\n");
+        MoveCategory mc = new MoveCategory(
+                new Category(".BennyHill", ".command1")
+        );
+
+        /*
+        * 1) .command1 -> .BennyHill*/
+
+
+        echo("\n.getTestOutput(true)\n");
+
+        for (String s : mc.getTestOutput(true)) {
+            echo(s);
+        }
+
+        echo("testFields():  " + mc.testFields());
+
+        try {
+            mc.traverse();
+//            Files.move(new Category(".BennyHill").getMetaPath().getPath(), new MetaPath(".command1", ".BennyHill").getPath());
+//            Files.move( new MetaPath(".command1", ".BennyHill").getPath(), new Category(".BennyHill").getMetaPath().getPath());
+        } catch (IOException e ) {
+            echo("IOException:  " + e.getMessage());
+            for (String s : Arrays.toString(e.getStackTrace()).split(" ")) System.err.println(s);
+        }
+
+        echo("\nSOURCE AND TARGET:");
+        echo("source:  " + mc.getSource());
+        echo("target:  " + mc.getTarget());
+
+    }
+    public static void tests_261219() {
+        // move .command1/ to .Homer/.command1/
+        MoveCategory mc1 = new MoveCategory(
+                new Category(".command1"),
+                new Category(".Homer")
+        );
+
+        // move .Home/.command1/ to .command1/
+        MoveCategory mc2 = new MoveCategory(
+                new Category(".Homer", ".command1")
+        );
+
+        MoveCategory mc3 = new MoveCategory(
+                new Note(".DEFAULT",".260320_2243_27.txt"),
+                new Category(".cat2")
+        );
+
+        MoveCategory mc4 = new MoveCategory(
+                new Note(".cat2", ".260320_2243_27.txt"),
+                new Category()
+        );
+
+
+
+
+//        MoveCategory mc = mc3;
+        MoveCategory mc = mc3;
+        mc.swapFieldVals();
+
+        for (String s : mc.getTestOutput(true)) {
+            echo(s);
+        }
+        try {
+            mc.traverse_resolve_purge();
+//            mc.traverse();
+//            Files.move(
+//                    new Note(".DEFAULT", ".260320_2243_27.txt").getMetaPath().getPath(),
+//                    new Category(".cat2").getMetaPath().getPath().resolve(Paths.get(".260320_2243_27.txt"))
+//                    );
+        } catch (IOException e) {
+            echo("IOException:  " + e.getMessage());
+            for (String s : Arrays.toString(e.getStackTrace()).split(" ")) System.err.println(s);
+        }
+    }
+
+    public static void tests_261221() {
+        // create some bibliography categories:
+
+//        for (int i = 1; i <= 5; i++) BibliographyCategoryCrudOps.CREATE.execute(new BibliographyCategory("bibcat" + i));
+
+//        for (int i = 1; i <= 5; i++) {
+//            BibliographyCategory bc = new BibliographyCategory("bibcat" + i);
+//            for (int j = 0; j <= 4; j++) {
+//                Bibliography bib = new Bibliography(bc)
+//                        .setTitle("Test title 2612212043")
+//                        .addNewAuthor("Heraldo", "Riviera")
+//                        .addNewAuthor("Earl", "Cammenbert")
+//                        .addYearPublished(1975)
+//                        .addIsbn("1982413-93292-32-4")
+//                        .setComment("this is a test Bibliography");
+//                BibliographyCrudOps.CREATE.execute(bib);
+//            }
+//        }
+        // move bibcat5/ to bibcat1/
+        MoveBibliographyCategory mbc1 = new MoveBibliographyCategory(new BibliographyCategory("bibcat5"), new BibliographyCategory("bibcat1"));
+        // move bibcat1/bibcat5/b261221_2055_01.txt to .BIBLIOGRAPHY/
+        MoveBibliographyCategory mbc2 = new MoveBibliographyCategory(new Bibliography("bibcat1", "bibcat5", "b261221_2055_01.txt"));
+        // move bibcat4 to bibcat1/bibcat5/
+        MoveBibliographyCategory mbc3 = new MoveBibliographyCategory(new BibliographyCategory("bibcat4"), new BibliographyCategory("bibcat1", "bibcat5"));
+        // move bibcat1/bibcat5/bibcat4/b261221_2054_02.txt to bibcat2
+        MoveBibliographyCategory mbc4 = new MoveBibliographyCategory(new Bibliography("bibcat1", "bibcat5", "bibcat4", "b261221_2054_02.txt"), new BibliographyCategory("bibcat2"));
+
+        MoveBibliographyCategory mbc = mbc4;
+        mbc.swapFieldVals();
+
+        for (String s : mbc.getTestOutput(true)) {
+            echo(s);
+        }
+
+        try {
+            mbc.traverse_resolve_purge();
+        } catch(IOException e) {
+            System.err.println("IOException:  " + e.getMessage());
+            for (String s : Arrays.toString(e.getStackTrace()).split(" ")) System.err.println(s);
+        }
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
 
 
 

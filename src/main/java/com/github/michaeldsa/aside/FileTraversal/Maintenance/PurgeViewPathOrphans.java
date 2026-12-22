@@ -21,29 +21,29 @@ public class PurgeViewPathOrphans extends Traverser {
     Traverser has access to all categories and permanent dirs.
      */
     public PurgeViewPathOrphans() {
-        this.startingPoint = new ViewPath().getPath();
+        this.source = new ViewPath().getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public PurgeViewPathOrphans(ViewPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public PurgeViewPathOrphans(MetaPath startingPoint) {
-        this.startingPoint = new ViewPath(startingPoint).getPath();
+        this.source = new ViewPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
 
     @Override
-    public PurgeViewPathOrphans setStartingPoint(MetaPath metaPath) {
-        this.startingPoint = new ViewPath(metaPath).getPath();
+    public PurgeViewPathOrphans setSource(MetaPath metaPath) {
+        this.source = new ViewPath(metaPath).getPath();
         return this;
     }
     @Override
-    public PurgeViewPathOrphans setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    public PurgeViewPathOrphans setSource(ViewPath source) {
+        this.source = source.getPath();
         return this;
     }
     @Override

@@ -34,8 +34,10 @@ class DiscardedBibliographyPropertiesUtil extends DiscardedElementPropertiesUtil
         properties.setProperty(warning_k, emptyIfNull(db.getWarning()));
         properties.setProperty(message_k, emptyIfNull(db.getMessage()));
         properties.setProperty(originalFileType_k, emptyIfNull(db.getFileTypeName()));
-        properties.setProperty(originalMetaPath_k, emptyIfNull(db.getOriginalMetaPath().toString()));
-        properties.setProperty(originalViewPath_k, emptyIfNull(db.getOriginalViewPath().toString()));
+//        properties.setProperty(originalMetaPath_k, emptyIfNull(db.getOriginalMetaPath().toString()));
+        properties.setProperty(originalMetaPath_k, db.getOriginalMetaPath() == null ? "" : db.getOriginalMetaPath().toString());
+//        properties.setProperty(originalViewPath_k, emptyIfNull(db.getOriginalViewPath().toString()));
+        properties.setProperty(originalViewPath_k, db.getOriginalViewPath() == null ? "" : db.getOriginalViewPath().toString());
 
         // assign keys from this class:
         properties.setProperty(authors_k, emptyIfNull(authorsListToConfigFormattedString(db.getAuthors())));

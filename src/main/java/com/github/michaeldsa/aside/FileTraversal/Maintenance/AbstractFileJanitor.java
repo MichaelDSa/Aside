@@ -24,10 +24,10 @@ public abstract class AbstractFileJanitor extends Traverser {
     private final Path purged_files = RootPaths.INSTANCE.getAside().resolve(Paths.get("purged_files"));
 
     @Override
-    abstract protected Traverser setStartingPoint(MetaPath startingPoint);
+    abstract protected Traverser setSource(MetaPath source);
 
     @Override
-    abstract protected Traverser setStartingPoint(ViewPath startingPoint);
+    abstract protected Traverser setSource(ViewPath source);
 
 
     @Override
@@ -51,9 +51,11 @@ public abstract class AbstractFileJanitor extends Traverser {
          * 2) file must not be a Valid DiscardedNote
          * 3) file must not be a Valid Bibliography
          * 4) file must not be a Valid DiscardedBibliography
+         * 5) file must not be a symbolic link (test first)
          */
         boolean agreement
-                =  !ValidateName.NOTE.test(fileName)
+                =  !Files.isSymbolicLink(file)
+                && !ValidateName.NOTE.test(fileName)
                 && !ValidateName.DISCARDED_NOTE.test(fileName)
                 && !ValidateName.BIBLIOGRAPHY.test(fileName)
                 && !ValidateName.DISCARDED_BIBLIOGRAPHY.test(fileName);

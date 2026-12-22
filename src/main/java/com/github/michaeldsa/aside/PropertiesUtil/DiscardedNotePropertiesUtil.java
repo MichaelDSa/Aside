@@ -29,8 +29,10 @@ class DiscardedNotePropertiesUtil extends DiscardedElementPropertiesUtil {
         properties.setProperty(warning_k, emptyIfNull(dn.getWarning()));
         properties.setProperty(message_k, emptyIfNull(dn.getMessage()));
         properties.setProperty(originalFileType_k, emptyIfNull(dn.getFileTypeName()));
-        properties.setProperty(originalMetaPath_k, emptyIfNull(dn.getOriginalMetaPath().toString()));
-        properties.setProperty(originalViewPath_k, emptyIfNull(dn.getOriginalViewPath().toString()));
+//        properties.setProperty(originalMetaPath_k, emptyIfNull(dn.getOriginalMetaPath().toString()));
+        properties.setProperty(originalMetaPath_k, dn.getOriginalMetaPath() == null ? "" : dn.getOriginalMetaPath().toString());
+//        properties.setProperty(originalViewPath_k, emptyIfNull(dn.getOriginalViewPath().toString()));
+        properties.setProperty(originalViewPath_k, dn.getOriginalViewPath() == null ? "" : dn.getOriginalViewPath().toString());
 
         // assign keys from this class:
         properties.setProperty(title_k, emptyIfNull(dn.getTitle()));

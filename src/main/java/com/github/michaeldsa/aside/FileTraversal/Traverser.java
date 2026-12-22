@@ -10,13 +10,13 @@ import java.util.Arrays;
 import java.util.Set;
 
 public abstract class Traverser {
-    protected Path startingPoint;
+    protected Path source;
     protected Set<FileVisitOption> options;
     protected int depth;
 
     // abstract method chaining setters:
-    protected abstract Traverser setStartingPoint(MetaPath startingPoint);
-    protected abstract Traverser setStartingPoint(ViewPath startingPoint);
+    protected abstract Traverser setSource(MetaPath source);
+    protected abstract Traverser setSource(ViewPath source);
     protected abstract Traverser setFileVisitOptions(Set<FileVisitOption> options);
     protected abstract Traverser setDepth(int depth);
 
@@ -37,7 +37,7 @@ public abstract class Traverser {
 
     public void traverse() throws IOException {
 
-        Files.walkFileTree(startingPoint, options, depth, new SimpleFileVisitor<>(){
+        Files.walkFileTree(source, options, depth, new SimpleFileVisitor<>(){
             @Override
             public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
                 return _preVisitDirectory(dir, attrs);

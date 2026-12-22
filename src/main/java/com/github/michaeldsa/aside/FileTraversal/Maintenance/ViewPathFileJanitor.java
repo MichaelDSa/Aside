@@ -10,29 +10,29 @@ import java.util.Collections;
 public class ViewPathFileJanitor extends AbstractFileJanitor {
 
     public ViewPathFileJanitor() {
-        this.startingPoint = RootPaths.INSTANCE.getViewpath();
+        this.source = RootPaths.INSTANCE.getViewpath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public ViewPathFileJanitor(MetaPath startingPoint) {
-        this.startingPoint = new ViewPath(startingPoint).getPath();
+        this.source = new ViewPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public ViewPathFileJanitor(ViewPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     @Override
-    protected Traverser setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = new ViewPath(startingPoint).getPath();
+    protected Traverser setSource(MetaPath source) {
+        this.source = new ViewPath(source).getPath();
         return this;
     }
 
     @Override
-    protected Traverser setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    protected Traverser setSource(ViewPath source) {
+        this.source = source.getPath();
         return this;
     }
 

@@ -10,29 +10,29 @@ import java.util.Collections;
 public class MetaPathFileJanitor extends AbstractFileJanitor {
 
     public MetaPathFileJanitor() {
-        this.startingPoint = RootPaths.INSTANCE.getMetapath();
+        this.source = RootPaths.INSTANCE.getMetapath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public MetaPathFileJanitor(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     public MetaPathFileJanitor(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+        this.source = new MetaPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
     @Override
-    protected Traverser setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    protected Traverser setSource(MetaPath source) {
+        this.source = source.getPath();
         return this;
     }
 
     @Override
-    protected Traverser setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+    protected Traverser setSource(ViewPath source) {
+        this.source = new MetaPath(source).getPath();
         return this;
     }
 

@@ -20,19 +20,19 @@ public class DeleteBibliographyCategory extends Traverser {
     private final Path bibliographyCategoryParent = new MetaPath(RestrictedLists.getMetaPathBibliographyDirectoryName()).getPath();
 
     public DeleteBibliographyCategory() {
-        this.startingPoint = bibliographyCategoryParent;
+        this.source = bibliographyCategoryParent;
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
     }
 
     public DeleteBibliographyCategory(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+        this.source = startingPoint.getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
     }
     public DeleteBibliographyCategory(ViewPath startingPoint) {
-        this.startingPoint = new MetaPath(startingPoint).getPath();
+        this.source = new MetaPath(startingPoint).getPath();
         this.options = Collections.emptySet();
         this.depth = Integer.MAX_VALUE;
 
@@ -40,14 +40,14 @@ public class DeleteBibliographyCategory extends Traverser {
 
 
     @Override
-    public DeleteBibliographyCategory setStartingPoint(MetaPath startingPoint) {
-        this.startingPoint = startingPoint.getPath();
+    public DeleteBibliographyCategory setSource(MetaPath source) {
+        this.source = source.getPath();
         return this;
     }
 
     @Override
-    public DeleteBibliographyCategory setStartingPoint(ViewPath startingPoint) {
-        this.startingPoint =  new MetaPath(startingPoint).getPath();
+    public DeleteBibliographyCategory setSource(ViewPath source) {
+        this.source =  new MetaPath(source).getPath();
         return this;
     }
 
@@ -81,7 +81,7 @@ public class DeleteBibliographyCategory extends Traverser {
 
     public void traverse_and_purgeViewPathOrphans() throws IOException{
         this.traverse();
-        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.startingPoint)));
+        PurgeViewPathOrphans pvo = new PurgeViewPathOrphans(new ViewPath(new MetaPath(this.source)));
         pvo.traverse();
     }
 }
